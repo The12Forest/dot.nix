@@ -52,4 +52,8 @@ in
 
   home.file.".face".source = userAvatar;
   home.file.".face.icon".source = userAvatar;
+  # "org/gnome/desktop/interface" = {
+  #   text-scaling-factor = 1.1;
+  # };
 }
+

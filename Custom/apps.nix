@@ -1,6 +1,18 @@
 { config, lib, pkgs, ... }:
 
+
+let
+  metrolistSrc = builtins.fetchTarball "https://github.com/MetrolistGroup/Metrolist/archive/refs/heads/main.tar.gz";
+  metrolist = pkgs.callPackage "${metrolistSrc}/packaging/nix/package.nix" {
+    release = builtins.fromJSON (builtins.readFile "${metrolistSrc}/packaging/release.json");
+  };
+in
 {
+
+  imports = [
+    ./betaflight.nix
+  ];
+  nix.settings.experimental-features = [ "nix-command" "flakes" ];
   # List packages installed in system profile.
   # You can use https://search.nixos.org/ to find more packages (and options).
   environment.systemPackages = with pkgs; [
@@ -15,75 +27,58 @@
     heroic
     curl
     git
-    btop-cuda
+    btop
     fastfetch
     tree
     remmina
-    moonlight-qt
+    #moonlight-qt
     gnome-session  
     xorg-server
     # Minecraft und Java
     modrinth-app
     #temurin-bin-8
     #temurin-bin-17
-    temurin-bin-21
+    temurin-bin-25
     jq
     pciutils
     termius
     discord
-    davinci-resolve
+    #whatsapp-electron
+    #davinci-resolve
     onlyoffice-desktopeditors
     home-manager
-    gnomeExtensions.clipboard-history
     s-tui
     powerstat
     arduino-ide
     python3
     dnsutils
-    flameshot
+    #flameshot
+    # p3x-onenote
     nodejs
-    antigravity
+    deno
+    obsidian
     google-chrome
     chromium
-    brave
-    orca-slicer
     craftos-pc
-    fritzing
-    whatsie
-    twingate   
-    playwright-driver.browsers
-    opencode
-    gnome-boxes
-    claude-desktop
-    icu
-    openssl
-    zlib
     dotnet-sdk
-    makemkv
-    obsidian
-    #deno
-    ncdu
-  ];
-
-    nixpkgs.overlays = [
-    (self: super: 
-      let
-        claude-repo = super.fetchFromGitHub {
-          owner = "aaddrick";
-          repo = "claude-desktop-debian";
-          rev = "main";
-          sha256 = "sha256-z2nbpF2MzpZQ6tdF+/voSgRfEMEz6C2xXZDBAAErDk0="; 
-        };
-        flake-compat = import (super.fetchFromGitHub {
-          owner = "edolstra";
-          repo = "flake-compat";
-          rev = "master";
-          sha256 = "sha256-vNpUSpF5Nuw8xvDLj2KCwwksIbjua2LZCqhV1LNRDns=";
-        }) { src = claude-repo; };
-      in {
-        claude-desktop = flake-compat.defaultNix.packages.${super.system}.claude-desktop;
-      }
-    )
+    whatsie
+    playwright-driver.browsers
+    gcc
+    restic
+    persepolis
+    anki
+    wget
+    ffmpeg
+    go
+    ollama
+    gamescope # Rendering Steam Games in fixed Resolution
+    rocmPackages.rocm-smi   # Nvidia-smi for amd GPU
+    opencode
+    powertop
+    metrolist
+    wireguard-tools
+    speedtest-cli
+    gnome-remote-desktop
   ];
 
   nixpkgs.config = {

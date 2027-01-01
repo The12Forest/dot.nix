@@ -1,6 +1,10 @@
 { config, pkgs, ... }:
 
 {
+    home.sessionPath = [
+        "$HOME/.opencode/bin"
+    ];
+
     programs.bash = {
         enable = true;
         enableCompletion = true;

@@ -4,12 +4,11 @@
 
   imports =
   [
-    ./custom-packages.nix
+    #./custom-packages.nix
     ./git.nix
     ./gnome.nix
-    ./bash.nix
     ./clipboard_history.nix
-    ./claude.nix
+    ./bash.nix
   ];
   home.username = "manuel";
   home.homeDirectory = "/home/manuel";
